@@ -12,6 +12,10 @@ from models.order import OrderItem
 
 app = FastAPI(title="E-Commerce Order Engine API")
 
+@app.get("/")
+def root():
+    return {"message": "API is running successfully 🚀"}
+
 # singletons
 product_svc = ProductService.instance()
 cart_svc = CartService()
